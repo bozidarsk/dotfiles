@@ -15,7 +15,14 @@ bindkey "^[[1;6H" beginning-of-line
 bindkey "^[[F"  end-of-line
 bindkey "^[[1;6F" end-of-line
 
+export SSH_AUTH_SOCK="$HOME/.ssh/agent/agent.sock"
+
+ssh-add -l > /dev/null 2>&1
+if [[ $? -eq 2 ]]; then
+	rm -f "$SSH_AUTH_SOCK"
+	ssh-agent -a "$SSH_AUTH_SOCK" > /dev/null
+fi
+
 if [[ -f .env ]]; then
 	source .env
 fi
-

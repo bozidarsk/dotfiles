@@ -19,7 +19,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("noctalia")
     hl.exec_cmd("quickshell")
     hl.exec_cmd("quickshell ipc call shell reload")
-    hl.exec_cmd('sh -c \'eval $(ssh-agent)\'')
     hl.exec_cmd('sh -c \'while true; do if [[ $(cat /sys/class/power_supply/BAT1/capacity) -le 5 && $(cat /sys/class/power_supply/BAT1/status) != Charging ]]; then brightnessctl set 100%; fi && sleep 5; done\'')
 end)
 
